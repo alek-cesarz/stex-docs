@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEX v2 — User Guide</title>
+<style>
+/* ============================================================
+   STEX v2 User Guide — Print-ready PDF stylesheet
+   Open in browser → File → Print → Save as PDF
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap');
+
+:root {
+  --brand: #e67e22;
+  --brand-dark: #cf6d17;
+  --text: #1a1a2e;
+  --text-secondary: #555;
+  --bg: #ffffff;
+  --border: #ddd;
+  --code-bg: #f5f5f5;
+  --link: #2a7de1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 11pt;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 15mm 20mm;
+}
+
+/* ---- FRONT PAGE ---- */
+.front-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  page-break-after: always;
+}
+.front-page .logo {
+  width: 80px;
+  height: 80px;
+  background: var(--brand);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+.front-page .logo svg {
+  width: 48px;
+  height: 48px;
+  fill: white;
+}
+.front-page h1 {
+  font-size: 36pt;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 0.25em;
+  letter-spacing: -0.5px;
+}
+.front-page .subtitle {
+  font-size: 16pt;
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 2em;
+}
+.front-page .meta {
+  font-size: 10pt;
+  color: var(--text-secondary);
+  line-height: 2;
+}
+.front-page .meta strong {
+  color: var(--text);
+}
+.front-page .bar {
+  width: 60px;
+  height: 4px;
+  background: var(--brand);
+  border-radius: 2px;
+  margin: 2em 0;
+}
+
+/* ---- TABLE OF CONTENTS ---- */
+.toc-page {
+  page-break-after: always;
+}
+.toc-page h2 {
+  font-size: 20pt;
+  margin-bottom: 1.5em;
+  color: var(--brand-dark);
+  border-bottom: 3px solid var(--brand);
+  padding-bottom: 0.3em;
+}
+.toc-page ol {
+  list-style: none;
+  counter-reset: toc;
+}
+.toc-page > ol > li {
+  counter-increment: toc;
+  margin-bottom: 0.6em;
+}
+.toc-page > ol > li > a::before {
+  content: counter(toc) ". ";
+  font-weight: 700;
+  color: var(--brand);
+}
+.toc-page a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 12pt;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3em 0;
+  border-bottom: 1px dotted var(--border);
+}
+.toc-page a:hover { color: var(--brand); }
+.toc-page .sub {
+  padding-left: 1.5em;
+  margin-top: 0.3em;
+}
+.toc-page .sub li { margin-bottom: 0.3em; }
+.toc-page .sub a { font-size: 10.5pt; color: var(--text-secondary); }
+.toc-page .sub a::before { content: none; }
+
+/* ---- HEADINGS ---- */
+h2 {
+  font-size: 18pt;
+  font-weight: 900;
+  color: var(--brand-dark);
+  margin-top: 2em;
+  margin-bottom: 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--brand);
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  page-break-after: avoid;
+}
+h4 {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+}
+
+/* ---- BODY TEXT ---- */
+p { margin-bottom: 0.8em; }
+ul, ol { margin-bottom: 0.8em; padding-left: 1.5em; }
+li { margin-bottom: 0.3em; }
+
+/* ---- FIGURES ---- */
+figure {
+  margin: 1.5em 0;
+  page-break-inside: avoid;
+}
+figure img {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+figcaption {
+  font-size: 9pt;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+  font-style: italic;
+}
+
+/* ---- CALLOUT BOXES ---- */
+.tip, .note, .warning {
+  padding: 0.8em 1em;
+  border-radius: 6px;
+  margin: 1em 0;
+  font-size: 10pt;
+  page-break-inside: avoid;
+}
+.tip {
+  background: #e8f5e9;
+  border-left: 4px solid #4caf50;
+}
+.tip::before { content: "Tip: "; font-weight: 700; color: #2e7d32; }
+.note {
+  background: #e3f2fd;
+  border-left: 4px solid #2196f3;
+}
+.note::before { content: "Note: "; font-weight: 700; color: #1565c0; }
+.warning {
+  background: #fff3e0;
+  border-left: 4px solid #ff9800;
+}
+.warning::before { content: "Important: "; font-weight: 700; color: #e65100; }
+
+/* ---- TABLES ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 10pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.5em 0.8em;
+  text-align: left;
+}
+th {
+  background: var(--code-bg);
+  font-weight: 700;
+}
+
+/* ---- CODE ---- */
+code {
+  font-family: 'Menlo', 'Consolas', monospace;
+  font-size: 9.5pt;
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+
+/* ---- KEYBOARD SHORTCUTS ---- */
+kbd {
+  display: inline-block;
+  padding: 0.15em 0.5em;
+  font-family: inherit;
+  font-size: 9pt;
+  font-weight: 700;
+  background: var(--code-bg);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 #bbb;
+}
+
+/* ---- STEP LISTS ---- */
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0;
+}
+.steps li {
+  counter-increment: step;
+  padding-left: 2.5em;
+  position: relative;
+  margin-bottom: 0.8em;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.8em;
+  height: 1.8em;
+  background: var(--brand);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 10pt;
+}
+
+/* ---- PAGE BREAKS ---- */
+.page-break { page-break-before: always; }
+
+/* ---- PRINT STYLES ---- */
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+    font-size: 10pt;
+  }
+  .front-page { min-height: 100vh; }
+  h2, h3 { page-break-after: avoid; }
+  figure, .tip, .note, .warning, table { page-break-inside: avoid; }
+  a { color: var(--text); text-decoration: none; }
+  .no-print { display: none; }
+}
+
+/* ---- SCREEN-ONLY PDF BUTTON ---- */
+.pdf-btn {
+  position: fixed;
+  top: 1em;
+  right: 1em;
+  background: var(--brand);
+  color: white;
+  border: none;
+  padding: 0.8em 1.5em;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11pt;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+.pdf-btn:hover { background: var(--brand-dark); }
+@media print { .pdf-btn { display: none; } }
+</style>
+</head>
+<body>
+
+<button class="pdf-btn no-print" onclick="window.print()">Export to PDF</button>
+
+<!-- ============================================================
+     FRONT PAGE
+     ============================================================ -->
+<div class="front-page">
+  <div class="logo">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+  </div>
+  <h1>STEX v2</h1>
+  <p class="subtitle">EO Data Explorer &mdash; User Guide</p>
+  <div class="bar"></div>
+  <div class="meta">
+    <strong>Version:</strong> 0.2.0<br>
+    <strong>Platform:</strong> Copernicus Data Space Ecosystem (CDSE)<br>
+    <strong>Date:</strong> March 2026<br>
+    <strong>Instance:</strong> https://v2.stex.ippro.pl
+  </div>
+</div>
+
+<!-- ============================================================
+     TABLE OF CONTENTS
+     ============================================================ -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#introduction">Introduction</a>
+      <ol class="sub">
+        <li><a href="#what-is-stex">What is STEX v2?</a></li>
+        <li><a href="#key-capabilities">Key Capabilities</a></li>
+        <li><a href="#system-requirements">System Requirements</a></li>
+      </ol>
+    </li>
+    <li><a href="#getting-started">Getting Started</a>
+      <ol class="sub">
+        <li><a href="#interface-overview">Interface Overview</a></li>
+        <li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a></li>
+      </ol>
+    </li>
+    <li><a href="#collections">Browsing Collections</a>
+      <ol class="sub">
+        <li><a href="#selecting-collections">Selecting Collections</a></li>
+        <li><a href="#collection-info">Viewing Collection Information</a></li>
+      </ol>
+    </li>
+    <li><a href="#aoi">Defining an Area of Interest</a>
+      <ol class="sub">
+        <li><a href="#draw-aoi">Drawing on the Map</a></li>
+        <li><a href="#upload-aoi">Uploading GeoJSON</a></li>
+        <li><a href="#multi-aoi">Multi-AOI Support</a></li>
+      </ol>
+    </li>
+    <li><a href="#filters">Setting Filters</a>
+      <ol class="sub">
+        <li><a href="#date-range">Date Range</a></li>
+        <li><a href="#attribute-filters">Attribute Filters</a></li>
+      </ol>
+    </li>
+    <li><a href="#search">Searching for Data</a>
+      <ol class="sub">
+        <li><a href="#executing-search">Executing a Search</a></li>
+        <li><a href="#results-list">Results List</a></li>
+        <li><a href="#pagination">Pagination</a></li>
+      </ol>
+    </li>
+    <li><a href="#results-map">Results and Map Interaction</a>
+      <ol class="sub">
+        <li><a href="#footprints">Footprints on the Map</a></li>
+        <li><a href="#list-map-sync">List-Map Synchronization</a></li>
+      </ol>
+    </li>
+    <li><a href="#item-details">Inspecting Item Details</a>
+      <ol class="sub">
+        <li><a href="#property-groups">Property Groups</a></li>
+        <li><a href="#assets-list">Assets List</a></li>
+        <li><a href="#storage-schemes">Storage Schemes</a></li>
+      </ol>
+    </li>
+    <li><a href="#downloads">Downloading Data</a>
+      <ol class="sub">
+        <li><a href="#single-download">Single Asset Download</a></li>
+        <li><a href="#multi-download">Multi-Asset Download</a></li>
+        <li><a href="#download-manager">Download Manager</a></li>
+      </ol>
+    </li>
+    <li><a href="#authentication">Authentication</a>
+      <ol class="sub">
+        <li><a href="#logging-in">Logging In</a></li>
+        <li><a href="#user-menu">User Menu</a></li>
+      </ol>
+    </li>
+    <li><a href="#workspace">Workspace</a></li>
+    <li><a href="#processing">Processing</a>
+      <ol class="sub">
+        <li><a href="#new-order">Creating a Processing Order</a></li>
+        <li><a href="#monitoring-orders">Monitoring Orders</a></li>
+      </ol>
+    </li>
+    <li><a href="#sharing">Sharing and Reproducing Queries</a></li>
+    <li><a href="#theming">Theme Switching</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#references">References</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================
+     1. INTRODUCTION
+     ============================================================ -->
+<h2 id="introduction">1. Introduction</h2>
+
+<h3 id="what-is-stex">1.1 What is STEX v2?</h3>
+<p>
+  <strong>STEX v2</strong> (Space-Temporal EO Explorer) is a web-based application for discovering,
+  inspecting, and downloading Earth Observation (EO) data products from the
+  <strong>Copernicus Data Space Ecosystem (CDSE)</strong>. It provides a map-centric workflow that
+  lets you search STAC (SpatioTemporal Asset Catalog) collections, define areas of interest,
+  apply temporal and attribute filters, and download selected data products &mdash; all from
+  your browser.
+</p>
+
+<h3 id="key-capabilities">1.2 Key Capabilities</h3>
+<ul>
+  <li><strong>Collection browsing</strong> &mdash; explore all available CDSE data collections</li>
+  <li><strong>Spatial search</strong> &mdash; draw polygons, rectangles, or upload GeoJSON files to define areas of interest</li>
+  <li><strong>Temporal filtering</strong> &mdash; restrict results to a date range</li>
+  <li><strong>Attribute filtering</strong> &mdash; use queryables-driven filters (e.g., cloud cover) with CQL2 support</li>
+  <li><strong>Interactive map</strong> &mdash; view footprints, highlight items, and navigate results on the map</li>
+  <li><strong>Item inspection</strong> &mdash; detailed property viewer with grouped metadata and asset listing</li>
+  <li><strong>Data download</strong> &mdash; single or bulk download with concurrent download manager, progress tracking, and S3 support</li>
+  <li><strong>Processing</strong> &mdash; submit on-demand processing orders (e.g., Sentinel-2 L1C to L2A)</li>
+  <li><strong>Workspace</strong> &mdash; bookmark items for later action</li>
+  <li><strong>Query sharing</strong> &mdash; encode the full query state in a shareable URL</li>
+  <li><strong>Dark/Light theme</strong> &mdash; toggle between visual themes</li>
+</ul>
+
+<h3 id="system-requirements">1.3 System Requirements</h3>
+<table>
+  <tr><th>Requirement</th><th>Details</th></tr>
+  <tr><td>Browser</td><td>Chrome 90+, Firefox 90+, Edge 90+, Safari 15+</td></tr>
+  <tr><td>Screen resolution</td><td>1280 &times; 720 minimum (1440 &times; 900 recommended)</td></tr>
+  <tr><td>Internet connection</td><td>Required (connects to CDSE STAC API)</td></tr>
+  <tr><td>Account</td><td>Free CDSE account required for downloads and processing</td></tr>
+</table>
+
+<!-- ============================================================
+     2. GETTING STARTED
+     ============================================================ -->
+<h2 id="getting-started" class="page-break">2. Getting Started</h2>
+
+<h3 id="interface-overview">2.1 Interface Overview</h3>
+<p>
+  When you first open STEX v2, you see a three-panel layout: the <strong>Filter Panel</strong>
+  on the left, the <strong>Map</strong> in the center, and the <strong>Results Panel</strong>
+  on the right (collapsed by default). The top header contains navigation buttons and the
+  user menu.
+</p>
+
+<figure>
+  <img src="screenshots/01-main-overview.png" alt="STEX v2 main interface on first load">
+  <figcaption>Figure 1 &mdash; The STEX v2 interface on first load, showing the filter panel (left), interactive map (center), and header toolbar (top).</figcaption>
+</figure>
+
+<p>The interface is divided into the following areas:</p>
+<table>
+  <tr><th>Area</th><th>Description</th></tr>
+  <tr><td><strong>Header</strong></td><td>Logo, theme toggle, Share View, Workspace, Processing, Downloads, and Login buttons</td></tr>
+  <tr><td><strong>Filter Panel</strong> (left)</td><td>Collections selector, date range, AOI tools, attribute filters, Search/Reset buttons</td></tr>
+  <tr><td><strong>Map</strong> (center)</td><td>Interactive map with basemap, AOI overlays, footprints, zoom controls, and coordinates display</td></tr>
+  <tr><td><strong>Results Panel</strong> (right)</td><td>Search results list with sort options; expands to show Item Details when an item is selected</td></tr>
+  <tr><td><strong>Bottom overlays</strong></td><td>Download Manager, Workspace, and Processing panels appear at the bottom when activated</td></tr>
+</table>
+
+<div class="tip">Both the filter panel and results panel can be collapsed or expanded using the arrow tabs on their edges, giving more space to the map when needed.</div>
+
+<h3 id="keyboard-shortcuts">2.2 Keyboard Shortcuts</h3>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><kbd>F</kbd></td><td>Toggle the filter panel</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Toggle the results panel</td></tr>
+  <tr><td><kbd>W</kbd></td><td>Toggle the workspace panel</td></tr>
+  <tr><td><kbd>P</kbd></td><td>Toggle the processing panel</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Close the topmost open panel or dialog</td></tr>
+</table>
+
+<!-- ============================================================
+     3. BROWSING COLLECTIONS
+     ============================================================ -->
+<h2 id="collections" class="page-break">3. Browsing Collections</h2>
+
+<h3 id="selecting-collections">3.1 Selecting Collections</h3>
+<p>
+  The <strong>Collections</strong> section at the top of the filter panel lists all available
+  CDSE data collections. Collections are loaded automatically when the app starts.
+</p>
+
+<ol class="steps">
+  <li>Use the <strong>search box</strong> to filter collections by name or ID (e.g., type "sentinel-2" to find Sentinel-2 collections).</li>
+  <li>Click the <strong>checkbox</strong> next to a collection to select it. You can select multiple collections.</li>
+  <li>A <strong>badge</strong> appears showing the number of selected collections (e.g., "1 selected").</li>
+  <li>Each collection shows a <strong>sensor tag</strong> (Optical, Data, SAR) indicating the data type.</li>
+</ol>
+
+<figure>
+  <img src="screenshots/02-collection-search.png" alt="Filtering collections by typing sentinel-2">
+  <figcaption>Figure 2 &mdash; Searching for "sentinel-2" in the collections list. Matching collections are displayed with their sensor type badges.</figcaption>
+</figure>
+
+<h3 id="collection-info">3.2 Viewing Collection Information</h3>
+<p>
+  Click the <strong>info icon</strong> (&#9432;) next to any collection to expand a panel showing
+  the collection description, keywords, and spatial/temporal extent. This information comes
+  directly from the STAC collection metadata.
+</p>
+
+<div class="note">When you select a collection, STEX automatically fetches that collection's <em>queryables</em> &mdash; the filterable attributes that can be used in the Attribute Filters section. Queryables are cached, so deselecting and re-selecting a collection does not trigger another API call.</div>
+
+<!-- ============================================================
+     4. DEFINING AN AREA OF INTEREST
+     ============================================================ -->
+<h2 id="aoi" class="page-break">4. Defining an Area of Interest</h2>
+
+<h3 id="draw-aoi">4.1 Drawing on the Map</h3>
+<p>
+  The <strong>Area of Interest</strong> section provides drawing tools to define spatial constraints
+  for your search. Four tools are available:
+</p>
+<table>
+  <tr><th>Button</th><th>Function</th></tr>
+  <tr><td>Polygon tool</td><td>Draw a freeform polygon by clicking vertices on the map. Double-click to finish.</td></tr>
+  <tr><td>Rectangle tool</td><td>Draw a rectangle by clicking two opposite corners. Automatically converted to a Polygon.</td></tr>
+  <tr><td>Upload</td><td>Upload a GeoJSON file containing polygon geometries.</td></tr>
+  <tr><td>Clear (&times;)</td><td>Remove all AOIs from the map and query state.</td></tr>
+</table>
+
+<p>
+  After drawing, the AOI appears as a colored overlay on the map. An entry is added below the
+  drawing tools showing the AOI label, approximate area (in km&sup2;), a zoom-to button, and a
+  remove button.
+</p>
+
+<div class="tip">STEX automatically repairs self-intersecting polygons at draw time. If your drawn polygon has crossings, the geometry is split and re-merged to ensure a valid shape for the STAC API.</div>
+
+<h3 id="upload-aoi">4.2 Uploading GeoJSON</h3>
+<p>You can upload a <code>.geojson</code> file instead of drawing. The upload accepts:</p>
+<ul>
+  <li>GeoJSON <code>Feature</code> or <code>FeatureCollection</code> containing <strong>Polygon</strong> or <strong>MultiPolygon</strong> geometries</li>
+  <li>Coordinate Reference System: <strong>EPSG:4326 (WGS84)</strong> only</li>
+</ul>
+<p>
+  If the file contains multiple polygon features, they are normalized into a single MultiPolygon.
+  Files with non-polygonal geometries only (Points, LineStrings) are rejected with an error message.
+</p>
+
+<h3 id="multi-aoi">4.3 Multi-AOI Support</h3>
+<p>
+  STEX supports up to <strong>10 distinct AOIs</strong> simultaneously. Each AOI is assigned
+  a unique color and can be individually selected/deselected, zoomed to, or removed.
+  The AOI section header shows the count (e.g., "1/1") and the total area summary.
+</p>
+
+<figure>
+  <img src="screenshots/03-filters-configured.png" alt="Configured search with collection, dates, and AOI">
+  <figcaption>Figure 3 &mdash; A fully configured search: Sentinel-2 Level-2A selected, date range set (Jan&ndash;Mar 2025), and an AOI defined over Warsaw (~454 km&sup2;). Results are shown with footprints on the map.</figcaption>
+</figure>
+
+<!-- ============================================================
+     5. SETTING FILTERS
+     ============================================================ -->
+<h2 id="filters" class="page-break">5. Setting Filters</h2>
+
+<h3 id="date-range">5.1 Date Range</h3>
+<p>
+  The <strong>Date Range</strong> section lets you restrict search results to a temporal window.
+  Set both <strong>From</strong> and <strong>To</strong> dates using the date pickers.
+</p>
+<div class="warning">Both dates must be set for the temporal filter to be included in the search request. If only one date is set, the <code>datetime</code> parameter is omitted from the API request.</div>
+
+<h3 id="attribute-filters">5.2 Attribute Filters</h3>
+<p>
+  The <strong>Attribute Filters</strong> section (collapsed by default) allows you to add
+  queryable-based filters. These filters are driven by the STAC collection's queryables
+  schema and are translated to CQL2-JSON predicates in the search request.
+</p>
+
+<ol class="steps">
+  <li>Click <strong>Attribute Filters</strong> to expand the section.</li>
+  <li>Click <strong>Add filter</strong> to create a new filter row.</li>
+  <li>Select a <strong>field</strong> from the dropdown (e.g., <code>eo:cloud_cover</code>).</li>
+  <li>Choose an <strong>operator</strong> (=, !=, &lt;, &le;, &gt;, &ge;, IN). Operators are filtered by field type.</li>
+  <li>Enter a <strong>value</strong> in the type-aware input field.</li>
+</ol>
+
+<figure>
+  <img src="screenshots/06-attribute-filters.png" alt="Attribute Filters section expanded">
+  <figcaption>Figure 4 &mdash; The Attribute Filters section expanded, showing the "Add filter" button. Filter fields are populated from the selected collection's queryables.</figcaption>
+</figure>
+
+<div class="note">For example, to search for Sentinel-2 images with cloud cover below 10%, add a filter: <code>eo:cloud_cover</code> <code>&le;</code> <code>10</code>. The filter is validated before the search is sent.</div>
+
+<!-- ============================================================
+     6. SEARCHING FOR DATA
+     ============================================================ -->
+<h2 id="search" class="page-break">6. Searching for Data</h2>
+
+<h3 id="executing-search">6.1 Executing a Search</h3>
+<p>
+  The <strong>Search</strong> button becomes active when at least one collection is selected
+  and at least one constraint is present (AOI, date range, or attribute filter).
+</p>
+<ol class="steps">
+  <li>Configure your collections, date range, AOI, and filters.</li>
+  <li>Click the <strong>Search</strong> button at the bottom of the filter panel.</li>
+  <li>A loading spinner appears while the request is in progress.</li>
+  <li>Results are displayed in the Results Panel and as footprints on the map.</li>
+</ol>
+
+<p>You can also:</p>
+<ul>
+  <li><strong>Copy Query</strong> &mdash; copies the STAC API POST <code>/search</code> request body as JSON to your clipboard</li>
+  <li><strong>Reset</strong> &mdash; clears all filters, dates, AOIs, and returns to the default state</li>
+</ul>
+
+<div class="tip">If a search is already in progress, you can cancel it. The previous results (if any) remain visible.</div>
+
+<h3 id="results-list">6.2 Results List</h3>
+<p>
+  Search results appear in the right panel, showing the item count and a sort dropdown
+  (<strong>Newest first</strong> or <strong>Oldest first</strong>). Each result row displays:
+</p>
+<ul>
+  <li><strong>Star</strong> &mdash; add/remove from workspace</li>
+  <li><strong>Checkbox</strong> &mdash; select for bulk actions</li>
+  <li><strong>Item ID</strong> &mdash; the STAC item identifier</li>
+  <li><strong>Date</strong> &mdash; acquisition date</li>
+  <li><strong>Sensor badge</strong> &mdash; color-coded tag (e.g., "Optical")</li>
+  <li><strong>Cloud cover</strong> &mdash; percentage shown with color coding</li>
+</ul>
+
+<h3 id="pagination">6.3 Pagination</h3>
+<p>
+  Results are returned in pages (default 50 items per page). If more results are available,
+  a <strong>Load more &rarr;</strong> button appears at the bottom of the results list.
+  Clicking it fetches the next page and appends items to the existing list without clearing
+  your selection. Duplicate items are automatically deduplicated.
+</p>
+
+<!-- ============================================================
+     7. RESULTS AND MAP INTERACTION
+     ============================================================ -->
+<h2 id="results-map" class="page-break">7. Results and Map Interaction</h2>
+
+<h3 id="footprints">7.1 Footprints on the Map</h3>
+<p>
+  When search results are loaded, each item's spatial extent (footprint) is rendered on the map
+  as a blue semi-transparent polygon. The status bar at the bottom of the map shows the
+  footprint count (e.g., "50 footprints"), current coordinates, and CRS (EPSG:4326).
+</p>
+
+<h3 id="list-map-sync">7.2 List-Map Synchronization</h3>
+<p>The results list and map footprints are synchronized:</p>
+<ul>
+  <li><strong>Click a result row</strong> &rarr; the corresponding footprint is highlighted in orange and the item details drawer opens.</li>
+  <li><strong>Click a footprint on the map</strong> &rarr; the corresponding result row is selected and scrolled into view.</li>
+  <li><strong>Hover over a result row</strong> &rarr; the footprint is temporarily highlighted.</li>
+</ul>
+
+<!-- ============================================================
+     8. INSPECTING ITEM DETAILS
+     ============================================================ -->
+<h2 id="item-details" class="page-break">8. Inspecting Item Details</h2>
+
+<p>
+  Click any result item to open the <strong>Item Details</strong> panel on the far right.
+  This panel shows comprehensive metadata and assets for the selected STAC item.
+</p>
+
+<figure>
+  <img src="screenshots/04-item-details.png" alt="Item Details panel showing metadata and assets">
+  <figcaption>Figure 5 &mdash; The Item Details panel showing a Sentinel-2B item with Summary, Electro-Optical properties, Storage selector, and 43 downloadable assets.</figcaption>
+</figure>
+
+<h3 id="property-groups">8.1 Property Groups</h3>
+<p>Item properties are organized into collapsible sections:</p>
+<table>
+  <tr><th>Section</th><th>Contents</th></tr>
+  <tr><td>Summary</td><td>Item name, datetime, platform, instruments, constellation</td></tr>
+  <tr><td>Electro-Optical</td><td>Snow cover, cloud cover percentages</td></tr>
+  <tr><td>View Geometry</td><td>Viewing angles and geometry parameters</td></tr>
+  <tr><td>Satellite</td><td>Orbit number, relative orbit, pass direction</td></tr>
+  <tr><td>Geometry</td><td>Footprint coordinates, bounding box, area</td></tr>
+</table>
+
+<p>Navigation arrows (<strong>&larr; &rarr;</strong>) at the top let you step through items without returning to the results list.</p>
+
+<h3 id="assets-list">8.2 Assets List</h3>
+<p>
+  The <strong>Assets</strong> section lists all downloadable files associated with the item.
+  Each asset row shows:
+</p>
+<ul>
+  <li><strong>Checkbox</strong> &mdash; for multi-select download</li>
+  <li><strong>Asset key</strong> &mdash; e.g., AOT_10m, B01_20m, product</li>
+  <li><strong>Format</strong> &mdash; e.g., jp2, tif</li>
+  <li><strong>Copy URL</strong> button &mdash; copies the asset download URL to clipboard</li>
+  <li><strong>Download</strong> button &mdash; immediately starts downloading that single asset</li>
+</ul>
+<p>Use <strong>Select all</strong> to check all assets, then click the <strong>Download</strong> button at the bottom.</p>
+
+<h3 id="storage-schemes">8.3 Storage Schemes</h3>
+<p>
+  When an item has multiple storage endpoints, a <strong>Storage</strong> dropdown appears
+  above the assets list. Select the preferred storage scheme (e.g., "Copernicus Data Space
+  Ecosystem S3") to control which endpoint is used for downloads. Some schemes may be marked
+  as "requester pays."
+</p>
+
+<!-- ============================================================
+     9. DOWNLOADING DATA
+     ============================================================ -->
+<h2 id="downloads" class="page-break">9. Downloading Data</h2>
+
+<h3 id="single-download">9.1 Single Asset Download</h3>
+<p>
+  From the Item Details panel, click the <strong>download icon</strong> next to any asset
+  to immediately start downloading that file. The download appears in the Download Manager.
+</p>
+
+<h3 id="multi-download">9.2 Multi-Asset Download</h3>
+<p>There are two ways to download multiple assets:</p>
+
+<h4>From Item Details</h4>
+<ol class="steps">
+  <li>Select asset checkboxes (or click <strong>Select all</strong>).</li>
+  <li>Click the <strong>Download</strong> button at the bottom of the assets list.</li>
+  <li>One download job is created per selected asset.</li>
+</ol>
+
+<h4>From Results Selection</h4>
+<ol class="steps">
+  <li>Check the <strong>checkboxes</strong> on multiple result items.</li>
+  <li>A <strong>selection bar</strong> appears showing "N selected" with action buttons.</li>
+  <li>Click the <strong>Download</strong> button in the selection bar.</li>
+</ol>
+
+<figure>
+  <img src="screenshots/09-multi-select.png" alt="Multi-select with action bar">
+  <figcaption>Figure 6 &mdash; Three items selected in the results list. The selection bar provides Workspace, Process, Download, and Clear actions.</figcaption>
+</figure>
+
+<h3 id="download-manager">9.3 Download Manager</h3>
+<p>
+  Click the <strong>Downloads</strong> button in the header to open the Download Manager panel
+  at the bottom of the screen. It shows all download jobs with their status:
+</p>
+<table>
+  <tr><th>Status</th><th>Meaning</th></tr>
+  <tr><td>Queued</td><td>Waiting to start (concurrency limit reached)</td></tr>
+  <tr><td>Downloading</td><td>Transfer in progress (shows % if Content-Length available)</td></tr>
+  <tr><td>Completed</td><td>File saved successfully</td></tr>
+  <tr><td>Failed</td><td>Download error (network, timeout, etc.)</td></tr>
+  <tr><td>Auth Required</td><td>Server returned 401/403 &mdash; login required</td></tr>
+  <tr><td>Canceled</td><td>User canceled the download</td></tr>
+</table>
+
+<p>
+  The download engine runs up to <strong>4 concurrent downloads</strong> by default (configurable 1&ndash;20).
+  Files are named in the pattern: <code>{collection}__{itemId}__{assetKey}.{ext}</code>.
+</p>
+
+<div class="note">For S3-hosted assets, STEX uses SigV4-signed requests through a same-origin proxy. S3 credentials are automatically managed and cached.</div>
+
+<!-- ============================================================
+     10. AUTHENTICATION
+     ============================================================ -->
+<h2 id="authentication" class="page-break">10. Authentication</h2>
+
+<h3 id="logging-in">10.1 Logging In</h3>
+<p>
+  Some features (downloads of certain assets, workspace, processing) require authentication
+  with a <strong>CDSE account</strong>. To log in:
+</p>
+
+<ol class="steps">
+  <li>Click the <strong>Log in</strong> button in the top-right corner of the header.</li>
+  <li>You are redirected to the Copernicus Data Space Ecosystem identity provider.</li>
+  <li>Enter your <strong>email</strong> and <strong>password</strong>.</li>
+  <li>Click <strong>LOGIN</strong>. You are redirected back to STEX with your session active.</li>
+</ol>
+
+<figure>
+  <img src="screenshots/07-login-page.png" alt="CDSE login page">
+  <figcaption>Figure 7 &mdash; The Copernicus Data Space Ecosystem login page. You can also register for a free account here.</figcaption>
+</figure>
+
+<div class="tip">Your search state is automatically preserved across the login redirect. After logging in, you return to the same view with all filters, AOIs, and results intact.</div>
+
+<h3 id="user-menu">10.2 User Menu</h3>
+<p>
+  After logging in, the <strong>Log in</strong> button is replaced by a user avatar showing
+  your initials and name. Click it to see your email address and a <strong>Log out</strong>
+  option.
+</p>
+
+<figure>
+  <img src="screenshots/08-logged-in-results.png" alt="Logged in view with user avatar">
+  <figcaption>Figure 8 &mdash; The header showing the logged-in user "Demo User" with search results active.</figcaption>
+</figure>
+
+<!-- ============================================================
+     11. WORKSPACE
+     ============================================================ -->
+<h2 id="workspace" class="page-break">11. Workspace</h2>
+
+<p>
+  The <strong>Workspace</strong> lets you bookmark items of interest for later action.
+  To add items to your workspace:
+</p>
+<ul>
+  <li>Click the <strong>star icon</strong> (&star;) on any result item, or</li>
+  <li>Select multiple items and click <strong>Workspace</strong> in the selection bar, or</li>
+  <li>Click <strong>Add to Workspace</strong> in the Item Details header</li>
+</ul>
+
+<p>
+  Open the Workspace panel by clicking the <strong>Workspace</strong> button in the header
+  or pressing <kbd>W</kbd>. The panel shows all saved items with options to:
+</p>
+<ul>
+  <li><strong>Remove selected</strong> &mdash; delete items from workspace</li>
+  <li><strong>Process Selected</strong> &mdash; send items to processing</li>
+  <li><strong>Download</strong> &mdash; download selected workspace items</li>
+</ul>
+
+<figure>
+  <img src="screenshots/10-workspace.png" alt="Workspace panel">
+  <figcaption>Figure 9 &mdash; The Workspace panel at the bottom of the screen, showing action buttons and an empty state with instructions.</figcaption>
+</figure>
+
+<div class="warning">The Workspace feature requires authentication. If you are not logged in, clicking Workspace will prompt you to log in.</div>
+
+<!-- ============================================================
+     12. PROCESSING
+     ============================================================ -->
+<h2 id="processing" class="page-break">12. Processing</h2>
+
+<h3 id="new-order">12.1 Creating a Processing Order</h3>
+<p>
+  STEX integrates with the CDSE on-demand processing service, allowing you to submit
+  processing orders directly from the explorer. To create an order:
+</p>
+
+<ol class="steps">
+  <li>Select items in the results list (using checkboxes).</li>
+  <li>Click <strong>Process</strong> in the selection bar (or from the Workspace panel).</li>
+  <li>The <strong>New Order</strong> dialog opens with a 3-step workflow.</li>
+</ol>
+
+<figure>
+  <img src="screenshots/13-processor-selection.png" alt="Processor selection dialog">
+  <figcaption>Figure 10 &mdash; The New Order dialog showing Step 1 (Workflow selection). Available workflows are filtered by input product type. Each shows input/output types and a description.</figcaption>
+</figure>
+
+<h4>Step 1: Select Workflow</h4>
+<p>
+  Choose from the available processing workflows. Workflows are automatically filtered to
+  show only those compatible with your selected items' product types. Use the search bar
+  to filter by name. Available workflows include:
+</p>
+<ul>
+  <li><strong>Sentinel-2-L1-S2MSI2A</strong> &mdash; Process Sentinel-2 L1C to L2A</li>
+  <li><strong>Sentinel-2-L0-S2MSI2A</strong> &mdash; Process Sentinel-2 L0 to L2A</li>
+  <li><strong>copdem</strong> &mdash; Copernicus DEM Mosaic generation</li>
+</ul>
+
+<h4>Step 2: Configure Parameters</h4>
+<p>
+  After selecting a workflow, configure processing parameters such as output format,
+  storage location, and workflow-specific options. Required fields are marked with
+  indicators. Parameter visibility may change based on other selections
+  (e.g., S3 output options appear only when output storage is set to "S3").
+</p>
+
+<h4>Step 3: Submit</h4>
+<p>
+  Review your configuration and click <strong>Submit Order</strong>. The order appears
+  in the Processing Monitor panel.
+</p>
+
+<h3 id="monitoring-orders">12.2 Monitoring Orders</h3>
+<p>
+  Click <strong>Processing</strong> in the header or press <kbd>P</kbd> to open the
+  Processing Monitor panel.
+</p>
+
+<figure>
+  <img src="screenshots/11-processing.png" alt="Processing monitor panel">
+  <figcaption>Figure 11 &mdash; The Processing Monitor showing quota usage (0/25), status filter tabs (All, Active, Succeeded, Failed), parallel limit indicator, and the "+ New Order" button.</figcaption>
+</figure>
+
+<p>The panel displays:</p>
+<ul>
+  <li><strong>Quota bar</strong> &mdash; shows used vs. available processing quota</li>
+  <li><strong>Status filters</strong> &mdash; All, Active, Succeeded, Failed</li>
+  <li><strong>Order list</strong> &mdash; each order shows ID, workflow, status badge, progress bar, and action buttons</li>
+  <li><strong>+ New Order</strong> &mdash; shortcut to create a new order</li>
+</ul>
+
+<!-- ============================================================
+     13. SHARING
+     ============================================================ -->
+<h2 id="sharing" class="page-break">13. Sharing and Reproducing Queries</h2>
+
+<p>
+  STEX encodes the full query state (collections, dates, AOI, filters, sort, page size)
+  into a shareable URL parameter <code>?q=...</code>. This enables:
+</p>
+<ul>
+  <li><strong>Bookmarking</strong> &mdash; save a search as a browser bookmark</li>
+  <li><strong>Sharing</strong> &mdash; send the URL to a colleague to reproduce the exact same search</li>
+  <li><strong>Auto-execution</strong> &mdash; opening a shared URL automatically restores all filters and runs the search</li>
+</ul>
+
+<h4>To share a query:</h4>
+<ol class="steps">
+  <li>Configure your search filters as desired.</li>
+  <li>Click the <strong>Share View</strong> button in the header.</li>
+  <li>The shareable URL is copied to your clipboard.</li>
+  <li>Share the URL via email, chat, or any other channel.</li>
+</ol>
+
+<div class="note">The URL updates automatically as you change filters, so you can also copy it directly from the browser address bar at any time.</div>
+
+<div class="warning">If the AOI is very complex (many vertices), the URL may become long. Browsers typically support URLs up to 2,048 characters; very long URLs may be truncated.</div>
+
+<!-- ============================================================
+     14. THEMING
+     ============================================================ -->
+<h2 id="theming">14. Theme Switching</h2>
+
+<p>
+  STEX supports <strong>Light</strong> and <strong>Dark</strong> themes. Click the theme
+  toggle button in the header to switch. The dark theme uses a Stadia Maps dark basemap
+  while the light theme uses CartoDB Voyager.
+</p>
+
+<figure>
+  <img src="screenshots/05-dark-theme.png" alt="Dark theme view">
+  <figcaption>Figure 12 &mdash; STEX v2 in dark theme, showing the Stadia Alidade Smooth Dark basemap with footprints, results, and item details.</figcaption>
+</figure>
+
+<div class="tip">Your theme preference is saved in the browser and persists across sessions.</div>
+
+<!-- ============================================================
+     15. TROUBLESHOOTING
+     ============================================================ -->
+<h2 id="troubleshooting" class="page-break">15. Troubleshooting</h2>
+
+<table>
+  <tr><th>Issue</th><th>Solution</th></tr>
+  <tr>
+    <td>Search button is disabled</td>
+    <td>Ensure at least one collection is selected AND at least one constraint is set (date range, AOI, or attribute filter).</td>
+  </tr>
+  <tr>
+    <td>"Invalid query URL" message on load</td>
+    <td>The <code>?q=</code> URL parameter is malformed. Start fresh or ask the sender for a new link.</td>
+  </tr>
+  <tr>
+    <td>Download shows "Auth Required"</td>
+    <td>Log in with your CDSE account, then retry the download. Some assets require authentication.</td>
+  </tr>
+  <tr>
+    <td>"Network error: Failed to fetch"</td>
+    <td>Check your internet connection. If using a proxy or VPN, ensure the CDSE STAC API (<code>stac.dataspace.copernicus.eu</code>) is reachable.</td>
+  </tr>
+  <tr>
+    <td>Rate limited (429)</td>
+    <td>STEX automatically retries with backoff. Wait a few seconds. If persistent, reduce your query frequency.</td>
+  </tr>
+  <tr>
+    <td>GeoJSON upload rejected</td>
+    <td>Ensure the file contains Polygon or MultiPolygon geometries in EPSG:4326 (WGS84). Other geometry types and CRS are not supported.</td>
+  </tr>
+  <tr>
+    <td>Map shows blank tiles</td>
+    <td>The basemap provider may be temporarily unavailable. Toggle the theme (Light/Dark) to switch basemap providers.</td>
+  </tr>
+  <tr>
+    <td>Processing order fails</td>
+    <td>Check your quota in the Processing panel. Ensure the selected items are compatible with the chosen workflow.</td>
+  </tr>
+</table>
+
+<!-- ============================================================
+     16. REFERENCES
+     ============================================================ -->
+<h2 id="references" class="page-break">16. References</h2>
+
+<table>
+  <tr><th>Resource</th><th>URL</th></tr>
+  <tr>
+    <td>Copernicus Data Space Ecosystem</td>
+    <td>https://dataspace.copernicus.eu</td>
+  </tr>
+  <tr>
+    <td>CDSE STAC API</td>
+    <td>https://stac.dataspace.copernicus.eu/v1/</td>
+  </tr>
+  <tr>
+    <td>CDSE Help Center</td>
+    <td>https://helpcenter.dataspace.copernicus.eu</td>
+  </tr>
+  <tr>
+    <td>STAC Specification</td>
+    <td>https://stacspec.org</td>
+  </tr>
+  <tr>
+    <td>CQL2 Filter Standard (OGC)</td>
+    <td>https://docs.ogc.org/is/21-065r2/21-065r2.html</td>
+  </tr>
+  <tr>
+    <td>GeoJSON Specification (RFC 7946)</td>
+    <td>https://datatracker.ietf.org/doc/html/rfc7946</td>
+  </tr>
+  <tr>
+    <td>CDSE Account Registration</td>
+    <td>https://identity.dataspace.copernicus.eu</td>
+  </tr>
+  <tr>
+    <td>STEX v2 Production Instance</td>
+    <td>https://v2.stex.ippro.pl</td>
+  </tr>
+</table>
+
+<div style="margin-top: 4em; padding-top: 2em; border-top: 2px solid var(--border); text-align: center; font-size: 9pt; color: var(--text-secondary);">
+  <p>STEX v2 User Guide &mdash; Version 0.2.0 &mdash; March 2026</p>
+  <p>Built on the Copernicus Data Space Ecosystem STAC API</p>
+</div>
+
+</body>
+</html>
